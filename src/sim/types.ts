@@ -60,6 +60,24 @@ export interface StrategyStats {
   readonly shuffles: number;
   /** Must be 0 for shipped strategies; QA asserts it. */
   readonly illegalActions: number;
+  // ---- Added by Rory (2026-12-01, Ace's brief): additive, nothing above changed.
+  /** 95% CI of edgePerInitial: edgePerInitial -/+ 1.96 * stdError. */
+  readonly ci95Low: number;
+  readonly ci95High: number;
+  /** wins / pushes / losses as fractions of roundsPlayed (sign of the round net). */
+  readonly winRate: number;
+  readonly pushRate: number;
+  readonly lossRate: number;
+  /** playerNaturals / roundsPlayed. */
+  readonly playerNaturalRate: number;
+  /** Rounds where the dealer's final hand busted (the dealer only draws when a player hand is live). */
+  readonly dealerBusts: number;
+  readonly dealerBustRate: number;
+  /** Cumulative net units sampled every bankrollCurveStep rounds played; at most 1,000 points. */
+  readonly bankrollCurve: readonly number[];
+  readonly bankrollCurveStep: number;
+  /** Largest peak-to-trough fall of cumulative net, units (>= 0). */
+  readonly maxDrawdown: number;
 }
 
 export interface SimResult {
