@@ -1,0 +1,35 @@
+# BlackJJ - Netlify config (owner: Nettie). See docs/deploy.md and ADR 0007.
+# Static multi-page Vite site: index.html (Play) + lab.html (Lab), no Functions,
+# no Blobs, no env vars. Settings in this file override the Netlify UI.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Vite puts hashed, immutable files in /assets/ (JS, CSS, the Lab worker).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Security headers for every page.
+# The browser calls https://deckofcardsapi.com for JSON (connect-src) and
+# card images (img-src). The Lab's Web Worker is same-origin (worker-src).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; connect-src 'self' https://deckofcardsapi.com; img-src 'self' https://deckofcardsapi.com data:; worker-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Pretty URL for the Lab page. Rewrite (200), not a redirect.
+# No SPA catch-all: this is a multi-page site, unknown paths should 404.
+[[redirects]]
+  from = "/lab"
+  to = "/lab.html"
+  status = 200
