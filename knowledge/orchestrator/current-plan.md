@@ -12,4 +12,4 @@ Goal: playable 6-deck blackjack table + strategy lab simulator, static Vite site
 | 6 | Table + lab UI | Juno | 5 | index.html, lab.html, src/ui |
 | 7 | netlify.toml + deploy guide | Nettie | 4 | netlify.toml, docs/deploy.md |
 | 8 | Verify: tests, strategy check, sim sanity, build | Quinn | 5-7 | tests/, docs/qa/report.md |
-| 9 | Integrate, commit, push to main | Ace | 8 | main |
+| 9 | Integrate, commit, push to main | Ace | 8 | main — DONE |

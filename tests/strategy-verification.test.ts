@@ -1,9 +1,7 @@
 // Quinn: strategy verification. Every cell of Harper's basic-strategy.json is
 // checked against getStrategy('basic').decide() using observations built by the
 // real engine (startRound -> applyCards -> [applyInsurance] -> toObservation).
-// Source of truth: docs/specs/strategy/basic-strategy.json (read from disk, not via src/specs.ts).
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+// Source of truth: docs/specs/strategy/basic-strategy.json (imported directly, not via src/specs.ts).
 import { describe, expect, it } from 'vitest';
 import { applyAction, applyCards, applyInsurance, parseHouseRules, startRound } from '../src/engine/index';
 import type { Action, Card, RankKey, RoundState } from '../src/engine/types';
@@ -12,8 +10,9 @@ import { rawDefaultHouseRules } from '../src/specs';
 import { getStrategy, toObservation } from '../src/strategy/index';
 import type { CountSnapshot } from '../src/strategy/types';
 
-const chartPath = fileURLToPath(new URL('../docs/specs/strategy/basic-strategy.json', import.meta.url));
-const chart = JSON.parse(readFileSync(chartPath, 'utf8')) as {
+import chartJson from '../docs/specs/strategy/basic-strategy.json';
+
+const chart = chartJson as unknown as {
   hard: Record<string, Record<RankKey, string>>;
   soft: Record<string, Record<RankKey, string>>;
   pair: Record<string, Record<RankKey, string>>;

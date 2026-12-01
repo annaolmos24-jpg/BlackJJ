@@ -88,7 +88,7 @@ describe('simulation sanity (benchmarks.md)', () => {
   }, 60_000);
 
   it('6:5 payout lowers basic EV by about 1.4% (+-0.4) with the same seed', async () => {
-    const r65 = { ...rules, blackjackPayout: 1.2 };
+    const r65 = parseHouseRules({ ...(rawDefaultHouseRules as object), blackjackPayout: 1.2 });
     const s32 = (await run(['basic'], 300_000)).strategies[0]!;
     const s65 = (await run(['basic'], 300_000, SEED, r65)).strategies[0]!;
     log(s65);
