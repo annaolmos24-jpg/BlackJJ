@@ -1,0 +1,14 @@
+{
+  "decks": 6,
+  "dealerHitsSoft17": false,
+  "blackjackPayout": 1.5,
+  "dealerPeeks": true,
+  "doubleOn": "any2",
+  "doubleAfterSplit": true,
+  "maxSplitHands": 4,
+  "resplitAces": false,
+  "hitSplitAces": false,
+  "surrender": "none",
+  "insurance": true,
+  "penetration": 0.75
+}
