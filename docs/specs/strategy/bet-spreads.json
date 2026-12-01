@@ -1,0 +1,40 @@
+{
+  "unit": "1 unit = table minimum initial bet",
+  "tcSource": "true count (truncated toward zero, see counting.json) read before the round's first card is dealt",
+  "spreads": {
+    "flat": {
+      "description": "Control: always bet 1 unit, ignores the count",
+      "tiers": [
+        {"minTc": null, "maxTc": null, "units": 1}
+      ]
+    },
+    "hilo-1-8": {
+      "description": "Hi-Lo 1-8 spread for 6 decks",
+      "tiers": [
+        {"minTc": null, "maxTc": 1,    "units": 1},
+        {"minTc": 2,    "maxTc": 2,    "units": 2},
+        {"minTc": 3,    "maxTc": 3,    "units": 4},
+        {"minTc": 4,    "maxTc": 4,    "units": 6},
+        {"minTc": 5,    "maxTc": null, "units": 8}
+      ]
+    }
+  },
+  "tierSemantics": "minTc/maxTc are inclusive integer bounds; null means unbounded. Exactly one tier matches any integer TC.",
+  "options": {
+    "wongOut": {
+      "default": false,
+      "description": "Optional, not in the POC by default: sit out (bet 0, still count cards) when TC <= wongOutAtTc",
+      "wongOutAtTc": -1
+    }
+  },
+  "testVectors": [
+    {"tc": -4, "flat": 1, "hilo-1-8": 1},
+    {"tc": 0,  "flat": 1, "hilo-1-8": 1},
+    {"tc": 1,  "flat": 1, "hilo-1-8": 1},
+    {"tc": 2,  "flat": 1, "hilo-1-8": 2},
+    {"tc": 3,  "flat": 1, "hilo-1-8": 4},
+    {"tc": 4,  "flat": 1, "hilo-1-8": 6},
+    {"tc": 5,  "flat": 1, "hilo-1-8": 8},
+    {"tc": 11, "flat": 1, "hilo-1-8": 8}
+  ]
+}

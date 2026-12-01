@@ -1,0 +1,39 @@
+{
+  "system": "hi-lo",
+  "balanced": true,
+  "tags": {
+    "2": 1, "3": 1, "4": 1, "5": 1, "6": 1,
+    "7": 0, "8": 0, "9": 0,
+    "10": -1, "JACK": -1, "QUEEN": -1, "KING": -1, "ACE": -1
+  },
+  "tagKeyNote": "Keys match the Deck of Cards API card.value field (\"2\"..\"10\", \"JACK\", \"QUEEN\", \"KING\", \"ACE\").",
+  "runningCount": {
+    "start": 0,
+    "resetOn": "shuffle",
+    "countWhen": "card becomes visible (dealer hole card counts when it is turned over; a hole card never revealed is never counted)"
+  },
+  "trueCount": {
+    "formula": "runningCount / decksRemaining",
+    "decksRemaining": "remainingCards / 52",
+    "decksRemainingModes": {
+      "exact": "remainingCards / 52 (default for the simulator)",
+      "halfDeck": "round(remainingCards / 26) / 2, minimum 0.5 (human-style estimate; optional setting)"
+    },
+    "defaultDecksRemainingMode": "exact",
+    "rounding": "truncate toward zero (Math.trunc)",
+    "remainingCards": "cards not yet dealt from the shoe (API 'remaining'); the face-down hole card is already dealt and therefore NOT in remainingCards",
+    "zeroGuard": "if remainingCards is 0, trueCount = 0 (should not occur: the shoe reshuffles at the cut card)"
+  },
+  "testVectors": [
+    {"runningCount": 7,  "remainingCards": 156, "trueCount": 2},
+    {"runningCount": -7, "remainingCards": 156, "trueCount": -2},
+    {"runningCount": 5,  "remainingCards": 104, "trueCount": 2},
+    {"runningCount": -5, "remainingCards": 104, "trueCount": -2},
+    {"runningCount": 2,  "remainingCards": 260, "trueCount": 0},
+    {"runningCount": -2, "remainingCards": 260, "trueCount": 0},
+    {"runningCount": 12, "remainingCards": 52,  "trueCount": 12},
+    {"runningCount": 3,  "remainingCards": 312, "trueCount": 0},
+    {"runningCount": 0,  "remainingCards": 312, "trueCount": 0},
+    {"runningCount": -9, "remainingCards": 78,  "trueCount": -6}
+  ]
+}

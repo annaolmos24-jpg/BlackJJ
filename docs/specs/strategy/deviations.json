@@ -1,0 +1,238 @@
+{
+  "name": "Illustrious 18 (Hi-Lo)",
+  "ruleSet": "6 decks, S17, DAS, 3:2, dealer peeks, double any two, no surrender",
+  "source": "Illustrious 18 (Schlesinger, Blackjack Attack), multi-deck S17 indices. Indices vary by +/-1 between sources and rule sets.",
+  "trueCount": "integer TC truncated toward zero, read at decision time (see counting.json)",
+  "semantics": {
+    "direction": "'gte': condition is TC >= index. 'lte': condition is TC <= index (reserved; all I18 entries here are 'gte').",
+    "play": "Action code (basic-strategy.json codes) used when the condition holds.",
+    "otherwise": "Action code used when the condition does NOT hold. The engine MUST use it and must not fall back to basic strategy for a matched entry. For positive-index entries 'otherwise' equals basic and 'play' is the deviation. For the five 'stand' entries with index <= 0 (ids 14-18) 'play' equals basic (stand) and 'otherwise' (hit) is the deviation, so a plain 'if TC >= index then play, else basic' overlay would silently lose them.",
+    "codes": "D = double if allowed else hit (3+ card hands hit). P = split if allowed else use 'otherwise'. INSURE/NO_INSURE only for the insurance entry.",
+    "matching": "hand.type 'hard' matches any hard total (any number of cards); it never matches soft hands. hand.type 'pair' matches only an unsplit two-card pair of that rank (10/J/Q/K all count as rank '10'). Upcard 10/J/Q/K is '10'.",
+    "lookupOrder": "1) insurance entry when the dealer shows A; 2) pair entries (only if splitting is allowed for this hand); 3) hard entries; 4) basic-strategy.json for anything unmatched."
+  },
+  "deviations": [
+    {
+      "id": 1,
+      "hand": {
+        "type": "insurance"
+      },
+      "upcard": "A",
+      "index": 3,
+      "play": "INSURE",
+      "direction": "gte",
+      "otherwise": "NO_INSURE",
+      "note": "Take insurance (or even money on a natural) when TC >= +3. Basic strategy never insures."
+    },
+    {
+      "id": 2,
+      "hand": {
+        "type": "hard",
+        "total": 16
+      },
+      "upcard": "10",
+      "index": 0,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H",
+      "note": "Applies to any hard 16 of 2+ cards that is not a splittable 8,8 pair."
+    },
+    {
+      "id": 3,
+      "hand": {
+        "type": "hard",
+        "total": 15
+      },
+      "upcard": "10",
+      "index": 4,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 4,
+      "hand": {
+        "type": "pair",
+        "rank": "10"
+      },
+      "upcard": "5",
+      "index": 5,
+      "play": "P",
+      "direction": "gte",
+      "otherwise": "S"
+    },
+    {
+      "id": 5,
+      "hand": {
+        "type": "pair",
+        "rank": "10"
+      },
+      "upcard": "6",
+      "index": 4,
+      "play": "P",
+      "direction": "gte",
+      "otherwise": "S"
+    },
+    {
+      "id": 6,
+      "hand": {
+        "type": "hard",
+        "total": 10
+      },
+      "upcard": "10",
+      "index": 4,
+      "play": "D",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 7,
+      "hand": {
+        "type": "hard",
+        "total": 12
+      },
+      "upcard": "3",
+      "index": 2,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 8,
+      "hand": {
+        "type": "hard",
+        "total": 12
+      },
+      "upcard": "2",
+      "index": 3,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 9,
+      "hand": {
+        "type": "hard",
+        "total": 11
+      },
+      "upcard": "A",
+      "index": 1,
+      "play": "D",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 10,
+      "hand": {
+        "type": "hard",
+        "total": 9
+      },
+      "upcard": "2",
+      "index": 1,
+      "play": "D",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 11,
+      "hand": {
+        "type": "hard",
+        "total": 10
+      },
+      "upcard": "A",
+      "index": 4,
+      "play": "D",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 12,
+      "hand": {
+        "type": "hard",
+        "total": 9
+      },
+      "upcard": "7",
+      "index": 3,
+      "play": "D",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 13,
+      "hand": {
+        "type": "hard",
+        "total": 16
+      },
+      "upcard": "9",
+      "index": 5,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H"
+    },
+    {
+      "id": 14,
+      "hand": {
+        "type": "hard",
+        "total": 13
+      },
+      "upcard": "2",
+      "index": -1,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H",
+      "note": "Negative index: stand at TC >= -1 (same as basic), hit at TC <= -2."
+    },
+    {
+      "id": 15,
+      "hand": {
+        "type": "hard",
+        "total": 12
+      },
+      "upcard": "4",
+      "index": 0,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H",
+      "note": "Stand at TC >= 0 (same as basic), hit at TC <= -1."
+    },
+    {
+      "id": 16,
+      "hand": {
+        "type": "hard",
+        "total": 12
+      },
+      "upcard": "5",
+      "index": -2,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H",
+      "note": "Stand at TC >= -2 (same as basic), hit at TC <= -3."
+    },
+    {
+      "id": 17,
+      "hand": {
+        "type": "hard",
+        "total": 12
+      },
+      "upcard": "6",
+      "index": -1,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H",
+      "note": "Stand at TC >= -1 (same as basic), hit at TC <= -2."
+    },
+    {
+      "id": 18,
+      "hand": {
+        "type": "hard",
+        "total": 13
+      },
+      "upcard": "3",
+      "index": -2,
+      "play": "S",
+      "direction": "gte",
+      "otherwise": "H",
+      "note": "Stand at TC >= -2 (same as basic), hit at TC <= -3."
+    }
+  ]
+}
